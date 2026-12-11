@@ -844,7 +844,7 @@ nav button span .gi{width:1.35rem;height:1.35rem;color:inherit}
 .wknav{display:flex;gap:6px}.wknav button{width:30px;height:28px;border:0;border-radius:9px;background:var(--soft);color:var(--ink);font:700 1rem var(--cute)}.wknav button:disabled{opacity:.35}
 
 /* Theme-matched dialogs and typography: inherit the active app theme tokens. */
-:root{--app-font:'IBM Plex Sans Thai','Chakra Petch',system-ui,sans-serif}
+:root{--app-font:'IBM Plex Sans Thai',system-ui,sans-serif}
 html,body,button,input,textarea,select{font-family:var(--app-font)!important}
 .brand h1{font-family:'Orbitron','IBM Plex Sans Thai',sans-serif!important}
 #helperDialog{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-end;justify-content:center;padding:0;background:color-mix(in srgb,var(--ink) 48%,transparent);backdrop-filter:blur(4px)}
@@ -859,6 +859,56 @@ html,body,button,input,textarea,select{font-family:var(--app-font)!important}
 #helperDialog button.primary{background:var(--green);color:var(--on,#fff);border-color:transparent}
 #helperDialog .mono-heart{font-size:1.05rem;letter-spacing:5px;color:var(--ink)}
 .saving-tips{display:grid;gap:8px}.saving-tips .tip-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:.8rem}.saving-tips .tip-heart{flex:none;color:var(--ink);font-size:1rem}
+
+/* Analytics page: its own editorial dashboard layout, while inheriting active theme colors */
+#p-analytics{gap:12px;padding-top:5px;padding-bottom:18px}
+#p-analytics .an-header{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 3px;flex:none}
+#p-analytics .an-eyebrow,#p-analytics .an-kicker{margin:0 0 4px;color:var(--mute);font-size:.62rem;font-weight:700;letter-spacing:.14em}
+#p-analytics .an-header h2{font-size:1.45rem;line-height:1.15;margin:0;color:var(--ink);letter-spacing:-.035em}
+#p-analytics .an-header h2 span,#p-analytics .an-section-heading h3 span{color:var(--peach)}
+#p-analytics .an-greeting{margin:4px 0 0;color:var(--mute);font-size:.78rem}
+#p-analytics .an-header-mark{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:var(--soft);color:var(--green);font-size:2rem;transform:rotate(-12deg)}
+#p-analytics .an-period{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px;border:1px solid var(--line);background:var(--card,#fff);border-radius:18px;flex:none}
+#p-analytics .an-period button{border:0;background:transparent;color:var(--ink);border-radius:14px;padding:9px 5px;font-size:.83rem;font-weight:600;cursor:pointer}
+#p-analytics .an-period button.active{background:var(--peach);color:#33251b;box-shadow:0 3px 8px #00000012}
+#p-analytics .an-cheer{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--soft);border-radius:20px;flex:none}
+#p-analytics .an-cheer-mascot{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:17px;background:var(--card,#fff);font-size:2rem}
+#p-analytics .an-cheer b{font-size:.87rem}#p-analytics .an-cheer p{font-size:.75rem;line-height:1.45;margin:3px 0 0;color:var(--mute)}
+#p-analytics .an-spending-card,#p-analytics .an-trend-card{padding:15px;border-radius:22px;flex:none}
+#p-analytics .an-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#p-analytics .an-card-head h3,#p-analytics .an-section-heading h3{margin:0;font-size:1rem;line-height:1.2}
+#p-analytics .an-card-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:var(--soft);font-size:1.1rem;color:var(--ink)}
+#p-analytics .an-spending-layout{display:grid;grid-template-columns:minmax(128px,1fr) minmax(0,1.12fr);align-items:center;gap:12px}
+#p-analytics .an-donut{width:min(100%,188px);aspect-ratio:1;border-radius:50%;margin:auto;display:grid;place-items:center;background:conic-gradient(var(--line) 0deg 360deg);position:relative}
+#p-analytics .an-donut:before{content:"";position:absolute;inset:18%;border-radius:50%;background:var(--card,#fff)}
+#p-analytics .an-donut-hole{z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;max-width:90%}
+#p-analytics .an-donut-hole strong{font-size:clamp(.92rem,4vw,1.22rem);font-weight:700;letter-spacing:-.035em;overflow-wrap:anywhere}
+#p-analytics .an-donut-hole span{font-size:.67rem;color:var(--mute)}
+#p-analytics .an-legend{display:flex;flex-direction:column;gap:10px;min-width:0}
+#p-analytics .an-legend-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:.72rem}
+#p-analytics .an-dot{width:9px;height:9px;border-radius:50%}
+#p-analytics .an-legend-name{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#p-analytics .an-legend-value{text-align:right;white-space:nowrap;font-size:.76rem;font-weight:700}
+#p-analytics .an-legend-value small{display:block;font-size:.64rem;color:var(--mute);font-weight:500}
+#p-analytics .an-empty{font-size:.75rem;color:var(--mute);text-align:center;padding:12px 0}
+#p-analytics .an-compare{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;color:var(--mute);font-size:.72rem}
+#p-analytics .an-section-heading{display:flex;justify-content:space-between;align-items:end;padding:2px 2px 0;flex:none}
+#p-analytics .an-section-sub{font-size:.62rem;color:var(--mute)}
+#p-analytics .an-insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:none}
+#p-analytics .an-mini-insight{padding:12px;border-radius:18px;min-width:0}
+#p-analytics .an-mini-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:10px;background:var(--soft);font-size:1rem;margin-bottom:7px}
+#p-analytics .an-mini-insight>b{display:block;font-size:.74rem}
+#p-analytics .an-mini-insight>strong{display:block;font-size:1.02rem;margin:5px 0 2px;overflow-wrap:anywhere}
+#p-analytics .an-mini-insight>p{font-size:.65rem;color:var(--mute);margin:0;line-height:1.35}
+#p-analytics .an-trend{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;min-height:112px;padding-top:5px}
+#p-analytics .an-bar-col{display:flex;flex-direction:column;align-items:center;justify-content:end;gap:5px;min-width:0;height:110px}
+#p-analytics .an-bar-value{font-size:.55rem;color:var(--mute);white-space:nowrap;max-width:100%;overflow:hidden}
+#p-analytics .an-bar-track{height:70px;width:100%;max-width:22px;border-radius:9px;background:var(--soft);display:flex;align-items:end;overflow:hidden}
+#p-analytics .an-bar-fill{display:block;width:100%;min-height:2px;border-radius:9px;background:var(--green)}
+#p-analytics .an-bar-col.today .an-bar-fill{background:var(--peach)}
+#p-analytics .an-bar-label{font-size:.59rem;color:var(--mute)}
+#p-analytics .an-bottom-note{text-align:center;color:var(--mute);font-size:.68rem;padding:3px 0 5px;flex:none}
+@media(max-width:360px){#p-analytics .an-spending-layout{grid-template-columns:minmax(112px,.9fr) minmax(0,1.1fr);gap:8px}#p-analytics .an-legend{gap:7px}#p-analytics .an-legend-row{font-size:.66rem}#p-analytics .an-donut-hole strong{font-size:.86rem}}
 </style>
 <style>
 #edToWrap[hidden],#edSwap[hidden],#edCatWrap[hidden]{display:none!important}
@@ -1234,7 +1284,19 @@ html,body,button,input,textarea,select{font-family:var(--app-font)!important}
       <div id="recent"></div></div></section>
 
 <section id="p-categories" class="pg hide"><div class="page-head"><h2>Categories & Budget</h2><p>ติดตามงบประมาณแยกตามหมวดหมู่</p></div><div id="categoryBudgets" class="feature-stack"></div><button class="feature-primary" id="editCategoryBudgets" type="button">⚙ ตั้งค่างบหมวดหมู่</button></section>
-<section id="p-analytics" class="pg hide"><div class="page-head"><h2>Analytics 📊</h2><p>สรุปพฤติกรรมการใช้เงิน</p></div><div class="card feature-card"><small>รายจ่ายเดือนนี้</small><strong id="anTotal">฿0</strong><div id="anCompare" class="feature-muted"></div></div><div class="card feature-card"><h2>หมวดที่ใช้จ่ายสูงสุด</h2><div id="anCats"></div></div><div class="card feature-card"><h2>7 วันล่าสุด</h2><div id="anWeek"></div></div></section>
+<section id="p-analytics" class="pg hide analytics-page">
+  <header class="an-header"><div><p class="an-eyebrow">YOUR MONEY, YOUR STORY</p><h2>Spending Analytics <span>✦</span></h2><p class="an-greeting">เข้าใจการใช้เงิน แล้ววางแผนได้ดีขึ้น</p></div><div class="an-header-mark" aria-hidden="true">◔</div></header>
+  <div class="an-period" role="group" aria-label="ช่วงเวลาวิเคราะห์"><button type="button" data-an-period="week">Week</button><button type="button" data-an-period="month" class="active">Month</button><button type="button" data-an-period="year">Year</button></div>
+  <div class="an-cheer card"><div class="an-cheer-mascot" aria-hidden="true">🌱</div><div><b id="anInsightTitle">ทุกบาทมีความหมาย</b><p id="anInsightText">เริ่มบันทึกรายจ่าย เพื่อดูภาพรวมการเงินของคุณ</p></div></div>
+  <article class="card an-spending-card"><div class="an-card-head"><div><p class="an-kicker">SPENDING OVERVIEW</p><h3 id="anPeriodTitle">This Month’s Spending</h3></div><span class="an-card-icon">▥</span></div>
+    <div class="an-spending-layout"><div class="an-donut" id="anDonut"><div class="an-donut-hole"><strong id="anTotal">฿0</strong><span>Total Spent</span></div></div><div class="an-legend" id="anCats"><div class="an-empty">ยังไม่มีข้อมูลรายจ่าย</div></div></div>
+    <div class="an-compare" id="anCompare">เทียบกับช่วงก่อนหน้า —</div>
+  </article>
+  <div class="an-section-heading"><div><p class="an-kicker">SMART OBSERVATIONS</p><h3>Money Insights <span>✦</span></h3></div><span class="an-section-sub">สรุปพฤติกรรมของคุณ</span></div>
+  <div class="an-insight-grid"><article class="card an-mini-insight"><span class="an-mini-icon">↗</span><b>วันที่ใช้จ่ายสูงสุด</b><strong id="anPeak">—</strong><p id="anPeakMeta">รอข้อมูลเพิ่มเติม</p></article><article class="card an-mini-insight"><span class="an-mini-icon">♡</span><b>วันไม่ใช้เงิน</b><strong id="anNoSpend">0 วัน</strong><p id="anNoSpendMeta">วันที่ไม่มีรายจ่ายในช่วงนี้</p></article></div>
+  <article class="card an-trend-card"><div class="an-card-head"><div><p class="an-kicker">DAILY ACTIVITY</p><h3 id="anTrendTitle">Spending Trend</h3></div><span class="an-card-icon">⌁</span></div><div class="an-trend" id="anWeek"></div></article>
+  <div class="an-bottom-note">♥ <span>วิเคราะห์เพื่อเข้าใจ ไม่ใช่เพื่อตำหนิตัวเอง</span> ♥</div>
+</section>
 <section id="p-savings" class="pg hide"><div class="page-head"><h2>My Savings Journey ✨</h2><p>ทุกก้าวเล็ก ๆ พาเข้าใกล้เป้าหมาย</p></div><div class="card saving-month"><div><small>Saved This Month</small><strong id="savingMonth">฿0</strong><span id="savingTarget">/ ฿6,000</span></div><span class="saving-coins">🪙</span><div class="saving-track"><i id="savingMonthBar"></i></div></div><div class="card dream-card"><div class="dream-copy"><h2>Dream Goal 🌱</h2><div class="dream-progress"><b id="savingPct">0%</b><span>Achieved</span></div><strong id="savingGoalAmount">฿0 / ฿0</strong><p id="savingLeft">เริ่มออมเพื่อเป้าหมายของคุณ</p><button class="feature-primary" id="savingGoalEdit" type="button">✎ จัดการเป้าหมาย</button></div><div class="jar-art">🫙<span>🌱</span><small>🪙 🪙</small></div></div><div class="streak-banner"><span>🔥</span><div><b id="savingStreak">0-Day Savings Streak!</b><small>ออมต่อเนื่อง เก่งมากเลย!</small></div><span>✨</span></div><div class="mascot-note"><img id="savingMascot" alt="มาสคอต"><div><b id="savingPraise">วันนี้ก็ทำได้ดีมาก!</b><p id="savingMessage">เก็บเงินทีละนิด แล้วความฝันจะใกล้ขึ้นอีกหน่อย</p></div></div><div class="saving-actions"><button id="addSaving" type="button">＋ Add to Savings</button><button id="savingExpense" type="button">＋ Record Expense</button></div><div class="card"><h2>Recent Savings</h2><div id="recentSavings" class="feature-list"></div></div><div class="card feature-card"><h2>วิธีเก็บเงินให้อยู่หมัด <span class="mono-heart">♥ ♡ ♥</span></h2><div class="saving-tips"><div class="tip-row"><span class="tip-heart">♥</span><span><b>ตั้งเป้าหมายให้ชัด</b><br>ระบุว่าจะเก็บเพื่ออะไรและต้องใช้เงินเท่าไร</span></div><div class="tip-row"><span class="tip-heart">♡</span><span><b>แบ่งเป้าเป็นก้อนเล็ก</b><br>คำนวณยอดที่ต้องเก็บต่อวันหรือต่อเดือนให้ทำไหว</span></div><div class="tip-row"><span class="tip-heart">♥</span><span><b>เก็บก่อนใช้</b><br>พอมีรายรับให้โอนเงินออมออกก่อน แล้วค่อยใช้ส่วนที่เหลือ</span></div><div class="tip-row"><span class="tip-heart">♡</span><span><b>ลดรายจ่ายเล็ก ๆ</b><br>เลือกหนึ่งอย่างที่ลดได้ แล้วนำเงินส่วนนั้นมาออม</span></div><div class="tip-row"><span class="tip-heart">♥</span><span><b>เช็กความคืบหน้าทุกสัปดาห์</b><br>ถ้าเดือนไหนเก็บได้น้อย ไม่ต้องเลิก แค่ปรับยอดให้เหมาะกับตัวเอง</span></div></div><p class="feature-muted">จำไว้: ออมสม่ำเสมอทีละนิด ดีกว่าฝืนเก็บเยอะครั้งเดียวแล้วหยุดไป</p></div></section>
 <section id="p-more" class="pg hide"><div class="page-head"><h2>Challenges & Profile 🏆</h2><p>สร้างวินัยและปรับแต่งพื้นที่ของคุณ</p></div><div class="card feature-card"><h2>Weekly Challenge</h2><p>ลองออมเงินทุกวันเป็นเวลา 7 วัน</p><div class="challenge-track"><i id="challengeProgress"></i></div><b id="challengeLabel">0 / 7 วัน</b></div><div class="card feature-card"><h2>มาสคอตคู่หูของคุณ</h2><div class="mascot-pair"><img id="devilMascot" alt="มาสคอตปีศาจ"><img id="dragonMascot" alt="มาสคอตมังกร"></div><p>เลือกปรับโปรไฟล์และธีมแอปได้ที่นี่</p><button class="feature-primary" id="openProfile" type="button">⚙ ตั้งค่าโปรไฟล์</button></div></section>
 
@@ -2134,14 +2196,26 @@ function renderCategoryBudgets(){
  const all=allRows(),k=ymd(new Date()).slice(0,7),budgets=load(uk('category-budgets'),{}),cats=Object.keys(CATS_ALL);
  $('#categoryBudgets').innerHTML=cats.map(c=>{const spent=all.filter(r=>r.type==='out'&&!isExRow(r)&&r.category===c&&r.date.startsWith(k)).reduce((a,r)=>a+Number(r.amount),0),limit=Number(budgets[c]||0),pct=limit?spent/limit*100:0;return `<div class="card category-budget ${pct>=100?'over':pct>=80?'warn':''}"><div class="cb-head"><b>${esc(c)}</b><span>${baht(spent)}${limit?' / '+baht(limit):' · ยังไม่ตั้งงบ'}</span></div><div class="cb-track"><i style="width:${Math.min(100,pct)}%"></i></div><small>${limit?(pct>=100?'เกินงบแล้ว':pct>=80?'ใกล้เต็มงบ · เหลือ '+baht(limit-spent):'เหลือ '+baht(limit-spent)):'ตั้งวงเงินเพื่อเริ่มติดตาม'}</small></div>`;}).join('');
 }
+let ANALYTICS_PERIOD='month';
+const AN_COLORS=['#e98f88','#f0bd63','#77b8a5','#a995c9','#78a9c8','#d18da9','#a9ad77'];
+function anPeriodRange(period,shift=0){const now=new Date(),start=new Date(now),end=new Date(now);if(period==='week'){const day=(now.getDay()+6)%7;start.setDate(now.getDate()-day+shift*7);start.setHours(0,0,0,0);end.setTime(start.getTime());end.setDate(start.getDate()+6);end.setHours(23,59,59,999);}else if(period==='year'){start.setFullYear(now.getFullYear()+shift,0,1);start.setHours(0,0,0,0);end.setFullYear(now.getFullYear()+shift,11,31);end.setHours(23,59,59,999);}else{start.setDate(1);start.setMonth(now.getMonth()+shift);start.setHours(0,0,0,0);end.setTime(start.getTime());end.setMonth(start.getMonth()+1);end.setDate(0);end.setHours(23,59,59,999);}return {start,end};}
+function anDate(r){return new Date(String(r.date||'').slice(0,10)+'T12:00:00');}
+function anBahtShort(v){v=Number(v)||0;return v>=10000?'฿'+(v/1000).toFixed(v>=100000?0:1)+'k':baht(v);}
 function renderAnalytics(){
- const all=allRows().filter(r=>r.type==='out'&&!isExRow(r)),k=ymd(new Date()).slice(0,7),cur=all.filter(r=>r.date.startsWith(k)),sum=cur.reduce((a,r)=>a+Number(r.amount),0);
- $('#anTotal').textContent=baht(sum);const prev=new Date();prev.setMonth(prev.getMonth()-1);const pk=ymd(new Date(prev.getFullYear(),prev.getMonth(),1)).slice(0,7),old=all.filter(r=>r.date.startsWith(pk)).reduce((a,r)=>a+Number(r.amount),0);
- $('#anCompare').textContent=old?'เดือนก่อน '+baht(old)+' · '+(sum>old?'ใช้เพิ่ม ':'ใช้ลด ')+baht(Math.abs(sum-old)):'ยังไม่มีข้อมูลเดือนก่อน';
- const by={};cur.forEach(r=>by[r.category]=(by[r.category]||0)+Number(r.amount));$('#anCats').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,v])=>`<div class="feature-list"><div><span>${esc(c)}</span><b>${baht(v)}</b></div></div>`).join('')||'<small>ยังไม่มีรายจ่ายในเดือนนี้</small>';
- const since=new Date();since.setDate(since.getDate()-6);const days=Array.from({length:7},(_,i)=>{const d=new Date(since);d.setDate(d.getDate()+i);const key=ymd(d);return {key,val:all.filter(r=>r.date===key).reduce((a,r)=>a+Number(r.amount),0)};}),max=Math.max(1,...days.map(x=>x.val));
- $('#anWeek').innerHTML=days.map(x=>`<div class="feature-list"><div><span>${x.key.slice(8)}/${x.key.slice(5,7)}</span><b>${baht(x.val)}</b></div><div class="cb-track"><i style="width:${x.val/max*100}%"></i></div></div>`).join('');
+ const all=allRows().filter(r=>r.type==='out'&&!isExRow(r)&&Number(r.amount)>0),range=anPeriodRange(ANALYTICS_PERIOD),prev=anPeriodRange(ANALYTICS_PERIOD,-1),inRange=r=>{const d=anDate(r);return d>=range.start&&d<=range.end;},cur=all.filter(inRange),old=all.filter(r=>{const d=anDate(r);return d>=prev.start&&d<=prev.end;}),sum=cur.reduce((a,r)=>a+Number(r.amount),0),oldSum=old.reduce((a,r)=>a+Number(r.amount),0);
+ const titles={week:'This Week’s Spending',month:'This Month’s Spending',year:'This Year’s Spending'},trendTitles={week:'Daily Spending · 7 Days',month:'Daily Spending · This Month',year:'Monthly Spending · This Year'};
+ $('#anPeriodTitle').textContent=titles[ANALYTICS_PERIOD];$('#anTrendTitle').textContent=trendTitles[ANALYTICS_PERIOD];$('#anTotal').textContent=baht(sum);
+ const diff=sum-oldSum,ratio=oldSum?Math.round(Math.abs(diff)/oldSum*100):0;$('#anCompare').textContent=oldSum?(diff>0?'เพิ่มขึ้น ':'ลดลง ')+baht(Math.abs(diff))+' ('+ratio+'%) เมื่อเทียบช่วงก่อนหน้า': 'ยังไม่มีข้อมูลช่วงก่อนหน้าให้เปรียบเทียบ';
+ const by={};cur.forEach(r=>{const c=r.category||'อื่น ๆ';by[c]=(by[c]||0)+Number(r.amount);});const entries=Object.entries(by).sort((a,b)=>b[1]-a[1]),totalCats=entries.reduce((a,x)=>a+x[1],0);let deg=0,stops=[];entries.forEach(([c,v],i)=>{const next=deg+(totalCats?v/totalCats*360:0);stops.push(`${AN_COLORS[i%AN_COLORS.length]} ${deg}deg ${next}deg`);deg=next;});$('#anDonut').style.background=stops.length?'conic-gradient('+stops.join(',')+')':'conic-gradient(var(--line) 0deg 360deg)';
+ $('#anCats').innerHTML=entries.length?entries.slice(0,6).map(([c,v],i)=>`<div class="an-legend-row"><i class="an-dot" style="background:${AN_COLORS[i%AN_COLORS.length]}"></i><span class="an-legend-name">${esc(c)}</span><span class="an-legend-value">${baht(v)}<small>${totalCats?Math.round(v/totalCats*100):0}%</small></span></div>`).join(''):'<div class="an-empty">ยังไม่มีข้อมูลรายจ่ายในช่วงนี้</div>';
+ let buckets=[];if(ANALYTICS_PERIOD==='week'){for(let i=0;i<7;i++){const d=new Date(range.start);d.setDate(d.getDate()+i);buckets.push({label:['จ','อ','พ','พฤ','ศ','ส','อา'][i],key:ymd(d),items:cur.filter(r=>r.date===ymd(d))});}}else if(ANALYTICS_PERIOD==='month'){const days=range.end.getDate();for(let d=1;d<=days;d++){const dt=new Date(range.start.getFullYear(),range.start.getMonth(),d),key=ymd(dt);buckets.push({label:String(d),key,items:cur.filter(r=>r.date===key)});}}else{for(let m=0;m<12;m++){const dt=new Date(range.start.getFullYear(),m,1),prefix=ymd(dt).slice(0,7);buckets.push({label:dt.toLocaleDateString('th-TH',{month:'short'}),key:prefix,items:cur.filter(r=>r.date.startsWith(prefix))});}}
+ const vals=buckets.map(b=>b.items.reduce((a,r)=>a+Number(r.amount),0)),max=Math.max(1,...vals),step=ANALYTICS_PERIOD==='month'?Math.ceil(buckets.length/10):1,shown=buckets.filter((b,i)=>ANALYTICS_PERIOD!=='month'||i%step===0||i===buckets.length-1);$('#anWeek').innerHTML=shown.map(b=>{const v=b.items.reduce((a,r)=>a+Number(r.amount),0),height=Math.max(2,v/max*70),today=b.key===ymd(new Date());return `<div class="an-bar-col ${today?'today':''}" title="${esc(b.key)} · ${baht(v)}"><span class="an-bar-value">${v?anBahtShort(v):''}</span><div class="an-bar-track"><i class="an-bar-fill" style="height:${height}px"></i></div><span class="an-bar-label">${b.label}</span></div>`;}).join('');
+ const peak=buckets.map((b,i)=>({b,v:vals[i]})).sort((a,b)=>b.v-a.v)[0],peakLabel=peak&&peak.v?ANALYTICS_PERIOD==='year'?peak.b.label: new Date(peak.b.key+'T12:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'}):'—';$('#anPeak').textContent=peakLabel;$('#anPeakMeta').textContent=peak&&peak.v?'ใช้ไป '+baht(peak.v):'ยังไม่มีรายจ่ายในช่วงนี้';
+ const today=new Date(),daysElapsed=Math.max(1,Math.floor((Math.min(today,range.end)-range.start)/86400000)+1),periodDays=Math.max(1,Math.floor((range.end-range.start)/86400000)+1),covered=ANALYTICS_PERIOD==='year'?periodDays:Math.min(periodDays,daysElapsed),spendDays=new Set(cur.map(r=>r.date)).size,noSpend=Math.max(0,covered-spendDays);$('#anNoSpend').textContent=noSpend+' วัน';$('#anNoSpendMeta').textContent='วันที่ไม่มีรายจ่ายจนถึงวันนี้';
+ if(!cur.length){$('#anInsightTitle').textContent='เริ่มต้นบันทึก แล้วมาดูไปด้วยกัน';$('#anInsightText').textContent='เมื่อมีข้อมูลรายจ่าย เราจะช่วยสรุปหมวดที่ใช้มากที่สุดและแนวโน้มให้คุณ';}else if(oldSum&&sum<oldSum){$('#anInsightTitle').textContent='เยี่ยมเลย! ใช้จ่ายน้อยลง ✨';$('#anInsightText').textContent='ช่วงนี้คุณใช้เงินน้อยกว่าช่วงก่อน '+baht(oldSum-sum)+' ลองรักษาจังหวะนี้ไว้นะ';}else if(entries.length){$('#anInsightTitle').textContent='หมวดที่ใช้จ่ายมากที่สุดคือ '+entries[0][0];$('#anInsightText').textContent='คิดเป็น '+Math.round(entries[0][1]/sum*100)+'% ของรายจ่ายทั้งหมด ลองดูว่ามีส่วนไหนปรับได้บ้าง';}
 }
+document.querySelectorAll('[data-an-period]').forEach(btn=>btn.addEventListener('click',()=>{ANALYTICS_PERIOD=btn.dataset.anPeriod;document.querySelectorAll('[data-an-period]').forEach(x=>x.classList.toggle('active',x===btn));renderAnalytics();}));
+
 const helperDialog=$('#helperDialog'),helperForm=$('#helperForm');let helperResolve=null;
 function themedPrompt(title,subtitle,fields){return new Promise(resolve=>{helperResolve=resolve;$('#helperTitle').textContent=title;$('#helperSubtitle').textContent=subtitle||'';$('#helperFields').innerHTML=fields.map((f,i)=>`<label class="helper-field">${esc(f.label)}<input name="f${i}" type="${f.type||'text'}" inputmode="${f.inputmode||'text'}" maxlength="${f.maxlength||100}" placeholder="${esc(f.placeholder||'')}" value="${esc(f.value??'')}" ${f.required?'required':''}></label>`).join('');helperDialog.classList.remove('hide');helperDialog.setAttribute('aria-hidden','false');setTimeout(()=>helperForm.querySelector('input')?.focus(),40);});}
 function closeThemedPrompt(value){helperDialog.classList.add('hide');helperDialog.setAttribute('aria-hidden','true');const done=helperResolve;helperResolve=null;if(done)done(value);}
