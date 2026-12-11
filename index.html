@@ -1144,6 +1144,24 @@ nav button span .gi{width:1.35rem;height:1.35rem;color:inherit}
 .hide-amt .bam .n{filter:blur(6px)}
 @media (prefers-reduced-motion:reduce){.bam-card,.bam-pet{animation:none}}
 </style>
+
+<style>
+.page-head{padding:4px 2px}.page-head h2{font-size:1.12rem;margin:0}.page-head p{margin:3px 0;color:var(--mute);font-size:.78rem}
+.feature-stack{display:grid;gap:9px}.feature-card{padding:14px}.feature-muted{font-size:.76rem;color:var(--mute);margin-top:4px}
+.feature-primary{border:0;border-radius:13px;background:var(--green);color:#fff;padding:11px 14px;font:700 .88rem var(--cute)}
+.feature-list{display:grid;gap:6px}.feature-list>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px dashed var(--line);font-size:.82rem}.feature-list b{color:var(--green)}
+.saving-month{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center}.saving-month small,.saving-month span{color:var(--mute)}.saving-month strong{font-size:1.45rem;margin-right:6px}.saving-coins{font-size:1.8rem}.saving-track,.challenge-track{height:10px;background:var(--line);border-radius:99px;overflow:hidden;grid-column:1/-1}.saving-track i,.challenge-track i{display:block;height:100%;width:0;background:var(--green);border-radius:99px}
+.dream-card{display:flex;gap:8px;align-items:center;min-height:190px}.dream-copy{flex:1;min-width:0}.dream-copy h2{font-size:1.05rem}.dream-copy>strong{display:block;margin-top:12px;font-size:1.1rem}.dream-copy p{font-size:.78rem;color:var(--mute);margin:5px 0 10px}.dream-progress{display:flex;align-items:baseline;gap:8px}.dream-progress b{font-size:1.7rem}.dream-progress span{color:var(--mute);font-size:.8rem}
+.jar-art{position:relative;flex:none;width:110px;height:140px;border-radius:28px 28px 34px 34px;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;font-size:4rem;box-shadow:inset 0 0 0 5px var(--soft)}.jar-art span{position:absolute;top:42px;font-size:2rem}.jar-art small{position:absolute;bottom:12px;font-size:1rem}
+.streak-banner{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:17px;background:var(--card);border:1px solid var(--line)}.streak-banner>span{font-size:1.5rem}.streak-banner div{flex:1}.streak-banner b,.streak-banner small{display:block}.streak-banner small{font-size:.75rem;color:var(--mute)}
+.mascot-note{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.mascot-note img{width:76px;height:76px;object-fit:contain}.mascot-note b{font-size:.88rem}.mascot-note p{font-size:.76rem;margin:4px 0 0;color:var(--mute)}
+.saving-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.saving-actions button{border:0;border-radius:13px;padding:12px 5px;background:var(--green);color:var(--on);font:700 .84rem var(--cute)}
+.mascot-pair{display:flex;justify-content:center;gap:22px}.mascot-pair img{width:105px;height:105px;object-fit:contain}
+.category-budget{display:grid;gap:7px}.category-budget .cb-head{display:flex;justify-content:space-between;gap:8px;font-size:.82rem}.cb-track{height:9px;border-radius:99px;background:var(--line);overflow:hidden}.cb-track i{display:block;height:100%;background:var(--green);border-radius:99px}.category-budget.warn .cb-track i{background:var(--green)}.category-budget.over .cb-track i{background:var(--danger,var(--green))}.category-budget small{color:var(--mute)}
+#p-analytics .feature-card strong{display:block;font-size:1.65rem;margin:3px 0}.main-nav{gap:3px;padding-left:5px;padding-right:5px}.main-nav button{font-size:.65rem;min-width:0;padding:5px 2px}.main-nav button span{font-size:1.12rem;height:1.3rem}
+@media(max-width:370px){.jar-art{width:90px;height:120px;font-size:3.2rem}.main-nav button{font-size:.58rem}}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -1154,7 +1172,7 @@ nav button span .gi{width:1.35rem;height:1.35rem;color:inherit}
       <div class="bal"><button type="button" class="eye" id="eye" aria-label="ซ่อนหรือแสดงยอดเงิน"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><small>ยอดเงินรวม</small><b id="balTotal">฿0</b><div class="ie"><span>▲ รายรับ <b id="balIn">฿0</b></span><span>▼ รายจ่าย <b id="balOut">฿0</b></span></div></div>
       <div class="sec" style="display:flex;justify-content:space-between;align-items:center"><span style="display:flex;gap:8px;align-items:center">บัญชีของฉัน<button type="button" id="ordBtn" class="ordbtn" aria-label="จัดลำดับบัญชี">⇅ จัดลำดับ</button><button type="button" id="rstBtn" class="rstbtn" aria-label="รีเซ็ตยอด">↺ รีเซ็ตยอด</button></span><span class="streak" id="streak" hidden></span></div><div class="accs" id="accs"></div>
       <div class="bud" id="bud"></div>
-      <div class="card" id="recCard"><h2 class="fold" id="recFold" role="button" tabindex="0" aria-expanded="true"><span>รายการล่าสุด</span><span class="chev">▾</span></h2><div id="recentHome"></div></div>
+      <div class="card" id="recCard"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h2 class="fold" id="recFold" role="button" tabindex="0" aria-expanded="true"><span>รายการล่าสุด</span><span class="chev">▾</span></h2><button type="button" id="allTransactions" class="selbtn">ดูทั้งหมด →</button></div><div id="recentHome"></div></div>
       <div class="card grow dn"><div class="dwrap"><svg viewBox="0 0 42 42" id="donut"></svg><div class="center"><small>รวมเดือนนี้</small><b id="total"></b></div></div><div id="legend"></div></div>
       <div class="stats" id="stats"></div>
       <div class="card sum" id="sum"></div>
@@ -1196,12 +1214,20 @@ nav button span .gi{width:1.35rem;height:1.35rem;color:inherit}
       <div class="lss" id="lsSum" hidden></div>
       <div id="lsBatch" hidden><div class="bi" id="bInfo">เลือก 0 รายการ</div><div class="br"><button type="button" id="bAll">เลือกทั้งหมดที่เห็น</button><button type="button" id="bNone">ล้างที่เลือก</button></div><div class="br"><select id="bCat" aria-label="ย้ายไปหมวดหมู่"></select><button type="button" id="bMove">ย้ายหมวด</button></div><div class="br"><button type="button" id="bDel" class="dg">🗑️ ลบที่เลือก</button><button type="button" id="bDone">เสร็จ</button></div><div id="bMsg" aria-live="polite"></div></div>
       <div id="recent"></div></div></section>
+
+<section id="p-categories" class="pg hide"><div class="page-head"><h2>Categories & Budget</h2><p>ติดตามงบประมาณแยกตามหมวดหมู่</p></div><div id="categoryBudgets" class="feature-stack"></div><button class="feature-primary" id="editCategoryBudgets" type="button">⚙ ตั้งค่างบหมวดหมู่</button></section>
+<section id="p-analytics" class="pg hide"><div class="page-head"><h2>Analytics 📊</h2><p>สรุปพฤติกรรมการใช้เงิน</p></div><div class="card feature-card"><small>รายจ่ายเดือนนี้</small><strong id="anTotal">฿0</strong><div id="anCompare" class="feature-muted"></div></div><div class="card feature-card"><h2>หมวดที่ใช้จ่ายสูงสุด</h2><div id="anCats"></div></div><div class="card feature-card"><h2>7 วันล่าสุด</h2><div id="anWeek"></div></div></section>
+<section id="p-savings" class="pg hide"><div class="page-head"><h2>My Savings Journey ✨</h2><p>ทุกก้าวเล็ก ๆ พาเข้าใกล้เป้าหมาย</p></div><div class="card saving-month"><div><small>Saved This Month</small><strong id="savingMonth">฿0</strong><span id="savingTarget">/ ฿6,000</span></div><span class="saving-coins">🪙</span><div class="saving-track"><i id="savingMonthBar"></i></div></div><div class="card dream-card"><div class="dream-copy"><h2>Dream Goal 🌱</h2><div class="dream-progress"><b id="savingPct">0%</b><span>Achieved</span></div><strong id="savingGoalAmount">฿0 / ฿0</strong><p id="savingLeft">เริ่มออมเพื่อเป้าหมายของคุณ</p><button class="feature-primary" id="savingGoalEdit" type="button">✎ จัดการเป้าหมาย</button></div><div class="jar-art">🫙<span>🌱</span><small>🪙 🪙</small></div></div><div class="streak-banner"><span>🔥</span><div><b id="savingStreak">0-Day Savings Streak!</b><small>ออมต่อเนื่อง เก่งมากเลย!</small></div><span>✨</span></div><div class="mascot-note"><img id="savingMascot" alt="มาสคอต"><div><b id="savingPraise">วันนี้ก็ทำได้ดีมาก!</b><p id="savingMessage">เก็บเงินทีละนิด แล้วความฝันจะใกล้ขึ้นอีกหน่อย</p></div></div><div class="saving-actions"><button id="addSaving" type="button">＋ Add to Savings</button><button id="savingExpense" type="button">＋ Record Expense</button></div><div class="card"><h2>Recent Savings</h2><div id="recentSavings" class="feature-list"></div></div></section>
+<section id="p-more" class="pg hide"><div class="page-head"><h2>Challenges & Profile 🏆</h2><p>สร้างวินัยและปรับแต่งพื้นที่ของคุณ</p></div><div class="card feature-card"><h2>Weekly Challenge</h2><p>ลองออมเงินทุกวันเป็นเวลา 7 วัน</p><div class="challenge-track"><i id="challengeProgress"></i></div><b id="challengeLabel">0 / 7 วัน</b></div><div class="card feature-card"><h2>มาสคอตคู่หูของคุณ</h2><div class="mascot-pair"><img id="devilMascot" alt="มาสคอตปีศาจ"><img id="dragonMascot" alt="มาสคอตมังกร"></div><p>เลือกปรับโปรไฟล์และธีมแอปได้ที่นี่</p><button class="feature-primary" id="openProfile" type="button">⚙ ตั้งค่าโปรไฟล์</button></div></section>
+
   <button id="fab" type="button">＋ บันทึกรายการใหม่</button>
   </main>
-  <nav>
-    <button data-page="home" class="on"><span><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v10h12V10M10 20v-5h4v5"/></svg></span>ภาพรวม</button>
-    <button data-page="add"><span><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>บันทึก</button>
-    <button data-page="list"><span><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"/></svg></span>รายการ</button>
+  <nav class="main-nav">
+    <button data-page="home" class="on"><span>⌂</span>Home</button>
+    <button data-page="categories"><span>▦</span>Categories</button>
+    <button data-page="analytics"><span>▥</span>Analytics</button>
+    <button data-page="savings"><span>🌱</span>Savings</button>
+    <button data-page="more"><span>🏆</span>Challenges</button>
   </nav>
 </div>
 <div id="modal" class="modal hide"><div class="sheet" role="dialog" aria-modal="true">
@@ -1861,8 +1887,23 @@ $('#ordSave').onclick=()=>{
   ACCS=ordList.map(o=>ACCS.find(a=>a.n===o.n)||o);
   saveAccs(); fillAccSel(); closeOrd(); render();
 };
-$('#fab').onclick=()=>document.querySelector('nav button[data-page=add]').click();
-document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>$('#fab').classList.toggle('hide',b.dataset.page!=='home')));
+function navigatePage(pg){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('hide',x.id!=='p-'+pg));
+  document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('on',x.dataset.page===pg));
+  $('#fab').classList.toggle('hide',pg!=='home');
+  if(selMode && pg!=='list') setSelMode(false);
+  if(pg==='list') renderRecent();
+  if(pg==='home') playHome();
+  if(pg==='add') $('#petAdd img').src=PETS[Math.floor(Math.random()*PETS.length)];
+  if(pg==='categories') renderCategoryBudgets();
+  if(pg==='analytics') renderAnalytics();
+  if(pg==='savings') renderSavings();
+  const sub=SUBS[pg]; if(sub) $('#sub').textContent=sub;
+}
+$('#fab').onclick=()=>navigatePage('add');
+$('#allTransactions').onclick=()=>navigatePage('list');
+$('#savingExpense').onclick=()=>navigatePage('add');
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>navigatePage(b.dataset.page)));
 $('#prev').onclick=()=>{monthOff--;render();}; $('#next').onclick=()=>{monthOff++;render();};
 
 /* ---------- Entry ---------- */
@@ -2054,18 +2095,42 @@ $('#bars').onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ const c=e.target.clo
 dayModal.addEventListener('click',e=>{ if(e.target===dayModal||e.target.closest('[data-dclose]')) closeDay(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!dayModal.classList.contains('hide')) closeDay(); });
 
+
+/* Savings Journey, category budgets and analytics */
+let SAVINGS=[];
+function loadSavings(){SAVINGS=load(uk('savings-journal'),[]);}
+function saveSavings(){save(uk('savings-journal'),SAVINGS);}
+function savingsTotal(monthOnly=false){const k=ymd(new Date()).slice(0,7);return SAVINGS.filter(x=>!monthOnly||x.date.startsWith(k)).reduce((a,x)=>a+Number(x.amount||0),0);}
+function renderSavings(){
+ const total=savingsTotal(),month=savingsTotal(true),goal=GOALS[0]||null,target=goal?Number(goal.target||0):0,pct=target?Math.min(100,Math.round(total/target*100)):0,mt=Number(load(uk('saving-month-target'),6000));
+ $('#savingMonth').textContent=baht(month);$('#savingTarget').textContent='/ '+baht(mt);$('#savingMonthBar').style.width=Math.min(100,mt?month/mt*100:0)+'%';
+ $('#savingPct').textContent=pct+'%';$('#savingGoalAmount').textContent=baht(total)+' / '+baht(target);$('#savingLeft').textContent=target?'เหลืออีก '+baht(Math.max(0,target-total))+' เพื่อไปถึงเป้าหมาย':'เพิ่มเป้าหมายแรกของคุณเพื่อเริ่มต้น';
+ const n=Number(load(uk('saving-streak'),0));$('#savingStreak').textContent=n+'-Day Savings Streak!';$('#savingMascot').src=PETS[(petNow+1)%PETS.length];
+ $('#savingPraise').textContent=month?'ยอดเยี่ยม! คุณกำลังสร้างนิสัยที่ดี':'เริ่มต้นวันละนิดก็เก่งแล้ว!';$('#savingMessage').textContent=month?'คุณออมไปแล้ว '+baht(month)+' ในเดือนนี้ รักษาจังหวะดี ๆ ต่อไปนะ':'ลองลดรายจ่ายเล็ก ๆ แล้วเปลี่ยนเงินส่วนนั้นมาเป็นเงินออมกัน';
+ $('#recentSavings').innerHTML=SAVINGS.slice().reverse().slice(0,5).map(x=>`<div><span>${esc(x.note||'เติมเงินออม')} <small>${esc(x.date)}</small></span><b>+${baht(Number(x.amount))}</b></div>`).join('')||'<div class="feature-muted">ยังไม่มีประวัติการออม เริ่มหยอดกระปุกกันเลย!</div>';
+ $('#challengeProgress').style.width=Math.min(100,n/7*100)+'%';$('#challengeLabel').textContent=Math.min(n,7)+' / 7 วัน';
+}
+function renderCategoryBudgets(){
+ const all=allRows(),k=ymd(new Date()).slice(0,7),budgets=load(uk('category-budgets'),{}),cats=Object.keys(CATS_ALL);
+ $('#categoryBudgets').innerHTML=cats.map(c=>{const spent=all.filter(r=>r.type==='out'&&!isExRow(r)&&r.category===c&&r.date.startsWith(k)).reduce((a,r)=>a+Number(r.amount),0),limit=Number(budgets[c]||0),pct=limit?spent/limit*100:0;return `<div class="card category-budget ${pct>=100?'over':pct>=80?'warn':''}"><div class="cb-head"><b>${esc(c)}</b><span>${baht(spent)}${limit?' / '+baht(limit):' · ยังไม่ตั้งงบ'}</span></div><div class="cb-track"><i style="width:${Math.min(100,pct)}%"></i></div><small>${limit?(pct>=100?'เกินงบแล้ว':pct>=80?'ใกล้เต็มงบ · เหลือ '+baht(limit-spent):'เหลือ '+baht(limit-spent)):'ตั้งวงเงินเพื่อเริ่มติดตาม'}</small></div>`;}).join('');
+}
+function renderAnalytics(){
+ const all=allRows().filter(r=>r.type==='out'&&!isExRow(r)),k=ymd(new Date()).slice(0,7),cur=all.filter(r=>r.date.startsWith(k)),sum=cur.reduce((a,r)=>a+Number(r.amount),0);
+ $('#anTotal').textContent=baht(sum);const prev=new Date();prev.setMonth(prev.getMonth()-1);const pk=ymd(new Date(prev.getFullYear(),prev.getMonth(),1)).slice(0,7),old=all.filter(r=>r.date.startsWith(pk)).reduce((a,r)=>a+Number(r.amount),0);
+ $('#anCompare').textContent=old?'เดือนก่อน '+baht(old)+' · '+(sum>old?'ใช้เพิ่ม ':'ใช้ลด ')+baht(Math.abs(sum-old)):'ยังไม่มีข้อมูลเดือนก่อน';
+ const by={};cur.forEach(r=>by[r.category]=(by[r.category]||0)+Number(r.amount));$('#anCats').innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,v])=>`<div class="feature-list"><div><span>${esc(c)}</span><b>${baht(v)}</b></div></div>`).join('')||'<small>ยังไม่มีรายจ่ายในเดือนนี้</small>';
+ const since=new Date();since.setDate(since.getDate()-6);const days=Array.from({length:7},(_,i)=>{const d=new Date(since);d.setDate(d.getDate()+i);const key=ymd(d);return {key,val:all.filter(r=>r.date===key).reduce((a,r)=>a+Number(r.amount),0)};}),max=Math.max(1,...days.map(x=>x.val));
+ $('#anWeek').innerHTML=days.map(x=>`<div class="feature-list"><div><span>${x.key.slice(8)}/${x.key.slice(5,7)}</span><b>${baht(x.val)}</b></div><div class="cb-track"><i style="width:${x.val/max*100}%"></i></div></div>`).join('');
+}
+$('#addSaving').onclick=()=>{const raw=prompt('ออมเงินกี่บาท?');if(raw===null)return;const amount=Number(String(raw).replace(/,/g,'').trim());if(!Number.isFinite(amount)||amount<=0){alert('กรุณากรอกจำนวนเงินให้ถูกต้อง');return;}const note=prompt('บันทึกโน้ตสั้น ๆ','ออมเงิน')||'ออมเงิน';SAVINGS.push({id:crypto.randomUUID(),amount,date:ymd(new Date()),note});saveSavings();save(uk('saving-streak'),Number(load(uk('saving-streak'),0))+1);renderSavings();};
+$('#savingExpense').onclick=()=>document.querySelector('nav button[data-page=add]').click();
+$('#savingGoalEdit').onclick=()=>{const name=prompt('ชื่อเป้าหมาย','Dream Trip');if(name===null)return;const target=Number(prompt('ยอดเป้าหมาย (บาท)','10000'));if(!Number.isFinite(target)||target<=0)return;GOALS=[{name,target}];save(uk('goals'),GOALS);renderSavings();};
+$('#editCategoryBudgets').onclick=()=>{const budgets=load(uk('category-budgets'),{}),cat=prompt('ชื่อหมวดหมู่ตามนี้:\n'+Object.keys(CATS_ALL).join(' / '));if(!cat||!Object.prototype.hasOwnProperty.call(CATS_ALL,cat)){alert('ไม่พบหมวดหมู่นี้');return;}const amount=Number(prompt('วงเงินงบประมาณ (บาท)',String(budgets[cat]||0)));if(!Number.isFinite(amount)||amount<0)return;budgets[cat]=amount;save(uk('category-budgets'),budgets);renderCategoryBudgets();};
+$('#openProfile').onclick=()=>$('#swap').click();
+
 /* ---------- Nav / lifecycle ---------- */
-const SUBS={home:'ภาพรวมการใช้จ่าย',add:'จดรายการใหม่ ✏️',list:'รายการล่าสุด 🧾'};
-document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>{
-  const pg=b.dataset.page;
-  document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('on',x===b));
-  document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('hide',x.id!=='p-'+pg));
-  /* คงชื่อโปรไฟล์ของผู้ใช้ไว้ ไม่เปลี่ยนเป็นชื่อหน้ารายรับ/รายจ่าย */
-  if(document.activeElement) document.activeElement.blur();
-  if(pg==='list') renderRecent();
-  if(pg==='home') playHome();
-  if(pg==='add') $('#petAdd img').src=PETS[Math.floor(Math.random()*PETS.length)];
-});
+const SUBS={home:'ภาพรวมการใช้จ่าย',add:'จดรายการใหม่ ✏️',list:'รายการล่าสุด 🧾',categories:'หมวดหมู่และงบประมาณ',analytics:'วิเคราะห์การเงิน',savings:'เป้าหมายการออม',more:'ภารกิจและโปรไฟล์'};
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>{ if(document.activeElement) document.activeElement.blur(); navigatePage(b.dataset.page); });
 window.addEventListener('online',()=>{flush();refresh();});
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden){ readQueue().length?flush():refresh(); } });
 const BASE=[{id:'tang',name:'Naaaaaaaaaa',theme:'rwb',face:'face-tang.png'}];
@@ -2169,8 +2234,9 @@ async function enterApp(sessionUser){
     // ซ่อนหน้าล็อกอินทันทีเมื่อได้รับบัญชีที่ยืนยันแล้ว
     $('#who').classList.add('hide');
     const p=curProf=loadProfile();
-    cuLast=0; rows=[]; descs=load(uk('expense-desc'),{}); monthOff=0; loadAccs(); loadUi(); let offline=false; try{ await syncAccs(); }catch(e){ if(!isNet(e)) throw e; offline=true; rows=load(uk('expense-rows'),[]); } fillAccSel();
+    cuLast=0; rows=[]; descs=load(uk('expense-desc'),{}); monthOff=0; loadAccs(); loadUi(); loadSavings(); let offline=false; try{ await syncAccs(); }catch(e){ if(!isNet(e)) throw e; offline=true; rows=load(uk('expense-rows'),[]); } fillAccSel();
     applyProfile(p);
+    $('#devilMascot').src=DEVIL; $('#dragonMascot').src=DRAGON;
     form.reset(); slipScanMeta=null; $('#slipReview').classList.add('hide'); $('#slipConfirm').checked=false; drawCats('out'); form.elements.date.value=ymd(new Date()); showStatus('');
     const homeButton=document.querySelector('nav button[data-page=home]');
     if(!homeButton) throw new Error('ไม่พบปุ่มหน้าหลักในหน้าเว็บ');
